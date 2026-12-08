@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>sell-assist OLX callback</title>
+</head>
+<body style="font-family: sans-serif; max-width: 40rem; margin: 3rem auto;">
+  <h1>sell-assist: OLX authorization</h1>
+  <p id="result">No authorization code in this URL.</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const result = document.getElementById('result');
+    if (params.has('error')) {
+      result.textContent = 'OLX returned an error: ' + params.get('error') + ' ' + (params.get('error_description') || '');
+    } else if (params.has('code')) {
+      result.innerHTML = 'Copy these values and exchange the code within 10 minutes.<br><br>code: <code id="code"></code><br>state: <code id="state"></code>';
+      document.getElementById('code').textContent = params.get('code');
+      document.getElementById('state').textContent = params.get('state') || '(none)';
+    }
+  </script>
+</body>
+</html>
